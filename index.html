@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboWorld - 3D Game</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loading-content">
+      <div class="logo">
+        <span class="logo-text">ROBO<span class="logo-accent">WORLD</span></span>
+      </div>
+      <div class="loading-bar-container">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+      <div class="loading-text" id="loading-text">Initialisiere Engine...</div>
+    </div>
+  </div>
+
+  <!-- Main Menu -->
+  <div id="main-menu" class="hidden">
+    <div class="menu-bg"></div>
+    <div class="menu-content">
+      <div class="menu-logo">
+        <span class="logo-text">ROBO<span class="logo-accent">WORLD</span></span>
+        <p class="menu-tagline">Deine Welt. Deine Regeln.</p>
+      </div>
+      <div class="menu-buttons">
+        <button class="menu-btn primary" id="btn-play">
+          <span class="btn-icon">▶</span> Spielen
+        </button>
+        <button class="menu-btn" id="btn-editor">
+          <span class="btn-icon">🔧</span> Editor
+        </button>
+        <button class="menu-btn" id="btn-settings">
+          <span class="btn-icon">⚙</span> Einstellungen
+        </button>
+      </div>
+      <div class="menu-footer">v1.0.0 | Offline</div>
+    </div>
+  </div>
+
+  <!-- Game HUD -->
+  <div id="game-hud" class="hidden">
+    <!-- Health Bar -->
+    <div class="hud-health">
+      <div class="health-icon">❤</div>
+      <div class="health-bar-bg">
+        <div class="health-bar" id="health-bar"></div>
+      </div>
+      <span id="health-text">100</span>
+    </div>
+
+    <!-- Crosshair -->
+    <div class="crosshair" id="crosshair">
+      <div class="crosshair-dot"></div>
+    </div>
+
+    <!-- Toolbar (Hotbar) -->
+    <div class="hotbar" id="hotbar">
+      <div class="hotbar-slot active" data-slot="0">
+        <div class="slot-icon">🗡</div>
+        <span class="slot-num">1</span>
+      </div>
+      <div class="hotbar-slot" data-slot="1">
+        <div class="slot-icon">🧱</div>
+        <span class="slot-num">2</span>
+      </div>
+      <div class="hotbar-slot" data-slot="2">
+        <div class="slot-icon">💊</div>
+        <span class="slot-num">3</span>
+      </div>
+      <div class="hotbar-slot" data-slot="3">
+        <span class="slot-num">4</span>
+      </div>
+      <div class="hotbar-slot" data-slot="4">
+        <span class="slot-num">5</span>
+      </div>
+      <div class="hotbar-slot" data-slot="5">
+        <span class="slot-num">6</span>
+      </div>
+      <div class="hotbar-slot" data-slot="6">
+        <span class="slot-num">7</span>
+      </div>
+      <div class="hotbar-slot" data-slot="7">
+        <span class="slot-num">8</span>
+      </div>
+      <div class="hotbar-slot" data-slot="8">
+        <span class="slot-num">9</span>
+      </div>
+    </div>
+
+    <!-- Mini Map -->
+    <div class="minimap" id="minimap">
+      <canvas id="minimap-canvas" width="150" height="150"></canvas>
+      <div class="minimap-label">Karte</div>
+    </div>
+
+    <!-- Player Info -->
+    <div class="player-info">
+      <span id="player-name">Spieler</span>
+      <span id="player-pos"></span>
+    </div>
+
+    <!-- Pause Menu Hint -->
+    <div class="hint-bar">
+      <span>ESC - Pause</span>
+      <span>WASD - Bewegen</span>
+      <span>Leertaste - Springen</span>
+      <span>Shift - Rennen</span>
+      <span>F - Interagieren</span>
+    </div>
+  </div>
+
+  <!-- Pause Menu -->
+  <div id="pause-menu" class="hidden">
+    <div class="pause-overlay"></div>
+    <div class="pause-content">
+      <h2>Pause</h2>
+      <button class="menu-btn primary" id="btn-resume">Weiterspielen</button>
+      <button class="menu-btn" id="btn-pause-settings">Einstellungen</button>
+      <button class="menu-btn danger" id="btn-quit">Hauptmenü</button>
+    </div>
+  </div>
+
+  <!-- Settings Panel -->
+  <div id="settings-panel" class="hidden">
+    <div class="settings-overlay"></div>
+    <div class="settings-content">
+      <h2>Einstellungen</h2>
+      <div class="settings-group">
+        <label>Grafik Qualität</label>
+        <select id="setting-quality">
+          <option value="low">Niedrig</option>
+          <option value="medium" selected>Mittel</option>
+          <option value="high">Hoch</option>
+          <option value="ultra">Ultra</option>
+        </select>
+      </div>
+      <div class="settings-group">
+        <label>Maus Sensitivität</label>
+        <input type="range" id="setting-sensitivity" min="0.1" max="3" step="0.1" value="1.0" />
+        <span id="sensitivity-val">1.0</span>
+      </div>
+      <div class="settings-group">
+        <label>Sichtweite</label>
+        <input type="range" id="setting-fov" min="60" max="120" step="5" value="75" />
+        <span id="fov-val">75°</span>
+      </div>
+      <div class="settings-group">
+        <label>Schatten</label>
+        <input type="checkbox" id="setting-shadows" checked />
+      </div>
+      <div class="settings-group">
+        <label>Spielername</label>
+        <input type="text" id="setting-playername" value="Spieler" maxlength="20" />
+      </div>
+      <div class="settings-buttons">
+        <button class="menu-btn primary" id="btn-settings-save">Speichern</button>
+        <button class="menu-btn" id="btn-settings-close">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Canvas -->
+  <canvas id="game-canvas"></canvas>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
